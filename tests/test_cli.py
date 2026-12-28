@@ -43,6 +43,32 @@ class TestCli(unittest.TestCase):
         self.assertEqual(data[0]["platform"], "GitHub")
         self.assertEqual(data[0]["status"], FOUND)
 
+    def test_hanya_ditemukan_text_output(self):
+        with mock.patch(SCAN, return_value=SAMPLE):
+            code, out, _ = run_main(["alice", "--hanya-ditemukan"])
+        self.assertEqual(code, 0)
+        self.assertIn("GitHub", out)
+        self.assertNotIn("GitLab", out)
+        self.assertNotIn("Reddit", out)
+
+    def test_hanya_ditemukan_json_and_csv(self):
+        with mock.patch(SCAN, return_value=SAMPLE):
+            _, out, _ = run_main(["alice", "--hanya-ditemukan", "--json"])
+        data = json.loads(out)
+        self.assertEqual([row["platform"] for row in data], ["GitHub"])
+        with mock.patch(SCAN, return_value=SAMPLE):
+            _, out, _ = run_main(["alice", "--hanya-ditemukan", "--csv"])
+        rows = list(csv.reader(io.StringIO(out)))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1][0], "GitHub")
+
+    def test_hanya_ditemukan_none_found(self):
+        none_found = [item for item in SAMPLE if item.status != FOUND]
+        with mock.patch(SCAN, return_value=none_found):
+            code, out, _ = run_main(["alice", "--hanya-ditemukan", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out), [])
+
     def test_arguments_are_forwarded(self):
         with mock.patch(SCAN, return_value=[]) as scan:
             run_main(["alice", "-p", "github", "--delay", "0"])
