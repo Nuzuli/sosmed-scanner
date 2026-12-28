@@ -5,6 +5,11 @@ The format follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
+### Added
+- `--hanya-ditemukan` flag to show only platforms where the username was found, matching the "Hanya Ditemukan" filter in the Android app. Works with plain-text, `--json`, and `--csv` output.
+
 ## [0.4.0] - 2026-11-21
 
 ### Added
