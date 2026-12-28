@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sosmed-scanner"
-version = "0.4.0"
+version = "0.5.0"
 description = "Check whether a username exists on public profile pages - 20 platforms, zero dependencies (Python standard library only)."
 readme = "README.md"
 requires-python = ">=3.8"
