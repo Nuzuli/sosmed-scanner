@@ -72,6 +72,7 @@ Options:
 - `-p`, `--platform NAME`: scan only this platform (repeatable), for example `-p github -p dev`
 - `--json`: print results as JSON
 - `--csv`: print results as CSV (columns: platform, status, url, detail)
+- `--hanya-ditemukan`: only show platforms where the username was found
 - `--delay SECONDS`: pause between requests (default `0.5`)
 - `-v`, `--verbose`: print debug details to stderr
 
