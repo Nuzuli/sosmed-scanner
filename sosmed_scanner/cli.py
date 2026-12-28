@@ -9,7 +9,7 @@ import sys
 from dataclasses import asdict
 from typing import List, Optional, Sequence
 
-from sosmed_scanner.scanner import PLATFORMS, ScanResult, scan_username
+from sosmed_scanner.scanner import FOUND, PLATFORMS, ScanResult, scan_username
 
 # Fixed name: __name__ is "__main__" when run with `python -m`.
 logger = logging.getLogger("sosmed_scanner.cli")
@@ -44,6 +44,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--csv", action="store_true", help="Print results as CSV"
+    )
+    parser.add_argument(
+        "--hanya-ditemukan",
+        action="store_true",
+        help="Only show platforms where the username was found "
+        "(hanya yang ditemukan)",
     )
     parser.add_argument(
         "--delay",
@@ -111,6 +117,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except ValueError as error:
         logger.error("%s", error)
         return 2
+    if args.hanya_ditemukan:
+        results = [item for item in results if item.status == FOUND]
     if args.json:
         print(json.dumps([asdict(item) for item in results], indent=2))
     elif args.csv:
